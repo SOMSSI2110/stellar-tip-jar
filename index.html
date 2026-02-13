@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stellar Tip Jar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Support My Work</h1>
+    <p>If you like my project, you can send me some XLM 💫</p>
+
+    <img src="frame.png" alt="QR Code" class="qr">
+
+    <div class="address-box">
+      <input 
+        type="text" 
+        value="GBC3KPVWH23CMVGTOH6KJJM5WNX7RXIUESUQ2F2EXRPURHW3RURE3GCG" 
+        id="walletAddress" 
+        readonly>
+      <button onclick="copyAddress()">Copy</button>
+    </div>
+
+    <p class="note">Scan the QR or copy the address to send XLM.</p>
+  </div>
+
+  <script>
+    function copyAddress() {
+      const input = document.getElementById("walletAddress");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("Address copied!");
+    }
+  </script>
+</body>
+</html>
